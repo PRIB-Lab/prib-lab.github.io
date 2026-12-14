@@ -31,8 +31,10 @@ for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
   assert(rel !== ".." && !rel.startsWith(".." + sep), "Asset outside site: " + value);
   assert(existsSync(file), "Missing local asset: " + value);
 }
-for (const file of [config.main, "site/assets/visual.js"]) {
-  if (!existsSync(file)) continue;
+const linkedScripts = [...html.matchAll(/<script\b[^>]*\bsrc=["\'](\/[^"\']+)["\']/g)]
+  .map(match => resolve(site, "." + new URL(match[1], "https://priblabs.com").pathname));
+for (const file of [config.main, ...new Set(linkedScripts)]) {
+  assert(existsSync(file), "Missing script: " + file);
   const result = spawnSync(process.execPath, ["--check", file], { stdio: "inherit" });
   assert.equal(result.status, 0, "Invalid JavaScript: " + file);
 }
