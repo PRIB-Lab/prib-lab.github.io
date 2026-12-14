@@ -1,7 +1,6 @@
 {
   "site": "PRIB Labs",
   "release": "2026-12-14",
-  "revision": "website-refresh-v2",
-  "deployment": "cloudflare-workers",
-  "deployment_test": "github-cloudflare-reconnection"
+  "revision": "venture-lab-v3",
+  "deployment": "cloudflare-workers"
 }
