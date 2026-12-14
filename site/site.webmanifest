@@ -3,7 +3,7 @@
   "short_name": "PRIB Labs",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0d0f",
-  "theme_color": "#0b0d0f",
-  "icons": []
+  "background_color": "#f5f8fc",
+  "theme_color": "#f5f8fc",
+  "icons": [{"src":"/favicon.svg","type":"image/svg+xml","sizes":"any"}]
 }
