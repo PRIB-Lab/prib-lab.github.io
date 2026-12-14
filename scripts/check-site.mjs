@@ -10,6 +10,7 @@ assert.equal(config.name, "prib-labs", "Unexpected production Worker");
 assert.equal(config.assets.directory, "./site", "Unexpected assets directory");
 assert.equal(config.assets.binding, "ASSETS");
 assert.equal(config.assets.run_worker_first, true);
+assert.equal(config.assets.not_found_handling, "404-page");
 for (const domain of ["priblabs.com", "www.priblabs.com"]) {
   assert(config.routes.some(route => route.pattern === domain && route.custom_domain === true), "Missing custom domain: " + domain);
 }
