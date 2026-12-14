@@ -1,0 +1,6 @@
+{
+  "site": "PRIB Labs",
+  "release": "2026-12-14",
+  "revision": "website-refresh-v1",
+  "deployment": "cloudflare-workers"
+}
