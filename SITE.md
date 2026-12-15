@@ -16,7 +16,9 @@ Check the homepage on desktop and mobile, keyboard navigation, reduced motion, f
 
 The original PRIB artwork is served from site/favicon.svg. Inter Latin variable is distributed under the license in site/assets/inter-OFL.txt. The team photo is from the project archive.
 
-The homepage shows an original parametric surface rendered in WebGL2 by field.js. Colors, projection and particles are conceptual. No particular molecule, sequence or free energy is depicted. The field.webp fallback is a frame of the same renderer. Earlier public coordinate assets are not loaded by the current pages.
+The homepage uses a conceptual AI-generated cell illustration (horizon.webp), not a microscopy image. discovery.js draws suspended material and a procedural strip whose highlighted arc follows the three explanations. No quantitative or experimental data is encoded. The three stage descriptions remain available without animation. Instrument Serif is distributed with assets/InstrumentSerif-OFL.txt. Earlier coordinate and field assets are not loaded by the current pages.
+
+The homepage explains the mission and the path from an initial pilot to potential reuse of evidence. Keep the validation plan on /partnerships/ prospective. The founding thesis is on /thesis/. The technical walkthrough lives on /science/ and the old #loop fragment redirects to it.
 
 The three questions connect to six research directions via the index map in decisions.js. Update the copy and links together. Preserve distinctions between prototype, proposed research and physical evidence. The two-candidate scenario uses rows 18 and 86 of portfolio.json under the default scoring weights. The visitors choose fictional outcomes which are not persisted. Check both choices, all three result types, and both expert review options when applicable. The platform presents the full synthetic set as ranked keyboard-accessible tiles. Never include private sequences or experimental records in these assets.
 

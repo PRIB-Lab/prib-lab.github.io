@@ -11,7 +11,11 @@ document.querySelectorAll('.topics details').forEach(section=>section.addEventLi
  if(section.open)for(const d of section.parentNode.children)if(d!==section)d.open=false;
 }));
 if(document.body.classList.contains('home')){
- const old={platform:'/platform/',workbench:'/platform/#workbench',lab:'/lab/',solutions:'/platform/#solutions',research:'/research/',team:'/lab/#team'};
+ const old={loop:'/science/#loop',platform:'/platform/',workbench:'/platform/#workbench',lab:'/lab/',solutions:'/platform/#solutions',research:'/research/',team:'/lab/#team'};
+ function followOldLink(){
  const legacy=old[location.hash.slice(1)];
  if(typeof legacy==='string')location.replace(legacy);
+ }
+ window.addEventListener("hashchange",followOldLink);
+ followOldLink();
 }
