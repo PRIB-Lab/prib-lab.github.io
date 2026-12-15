@@ -15,7 +15,7 @@ for (const domain of ["priblabs.com", "www.priblabs.com"]) {
   assert(config.routes.some(route => route.pattern === domain && route.custom_domain === true), "Missing custom domain: " + domain);
 }
 assert(existsSync(config.main), "Missing Worker entry point");
-const routes = ["", "research/", "platform/", "lab/", "news/", "impressum/", "privacy/", "404.html"];
+const routes = ["", "thesis/", "research/", "platform/", "lab/", "news/", "impressum/", "privacy/", "404.html"];
 const scripts = new Set([config.main]);
 const contents = new Map(routes.map(route => {
   const name = route.endsWith(".html") ? route : route + "index.html";
@@ -66,13 +66,10 @@ for (const file of scripts) {
 }
 
 const home = contents.get("/").html;
-for (const [file, count] of Object.entries({"1igt":12530, "1tcr":3423, "1qys":677})) {
-  const blob = readFileSync(resolve(site,"assets",file+".dat"));
-  assert.equal(blob.length, count * 18);
-  assert(existsSync(resolve(site,"assets",file+".webp")));
-  assert(home.includes('data-pdb="'+file+'"') && home.includes('id="'+file+'"'));
-  for (let i=0; i<blob.length; i+=18) assert(blob.readInt16LE(i+6)>0);
-}
-assert.equal((home.match(/data-i="/g)||[]).length,3);
+for (const id of ["mission", "technology", "loop", "discovery", "profiles", "comparison", "screen"])
+  assert(contents.get("/").ids.includes(id), "Missing section "+id);
+assert.equal((home.match(/data-idx="/g)||[]).length,6);
+assert.equal((home.match(/data-gap="/g)||[]).length,3);
+assert(!home.includes("rcsb.org") && !home.includes("data-pdb="));
 for (const {html} of contents.values()) assert(!/API credits/i.test(html));
 console.log("PRIB deployment preflight passed.");
