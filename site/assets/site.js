@@ -11,7 +11,7 @@ document.querySelectorAll('.topics details').forEach(section=>section.addEventLi
  if(section.open)for(const d of section.parentNode.children)if(d!==section)d.open=false;
 }));
 if(document.body.classList.contains('home')){
- const old={solutions:'/platform/#solutions',research:'/research/',team:'/lab/#team'};
+ const old={platform:'/platform/',workbench:'/platform/#workbench',lab:'/lab/',solutions:'/platform/#solutions',research:'/research/',team:'/lab/#team'};
  const legacy=old[location.hash.slice(1)];
- if(legacy)location.replace(legacy);
+ if(typeof legacy==='string')location.replace(legacy);
 }

@@ -1,6 +1,6 @@
 {
   "site": "PRIB Labs",
-  "release": "2026-12-14",
-  "revision": "physics-lab-v4.1-20261214",
+  "release": "2026-12-15",
+  "revision": "physics-lab-v5-20261215",
   "deployment": "cloudflare-workers"
 }

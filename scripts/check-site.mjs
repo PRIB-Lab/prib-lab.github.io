@@ -64,4 +64,15 @@ for (const file of scripts) {
   const result = spawnSync(process.execPath, ["--check", file], { stdio: "inherit" });
   assert.equal(result.status, 0, "Invalid JavaScript: " + file);
 }
+
+const home = contents.get("/").html;
+for (const [file, count] of Object.entries({"1igt":12530, "1tcr":3423, "1qys":677})) {
+  const blob = readFileSync(resolve(site,"assets",file+".dat"));
+  assert.equal(blob.length, count * 18);
+  assert(existsSync(resolve(site,"assets",file+".webp")));
+  assert(home.includes('data-pdb="'+file+'"') && home.includes('id="'+file+'"'));
+  for (let i=0; i<blob.length; i+=18) assert(blob.readInt16LE(i+6)>0);
+}
+assert.equal((home.match(/data-i="/g)||[]).length,3);
+for (const {html} of contents.values()) assert(!/API credits/i.test(html));
 console.log("PRIB deployment preflight passed.");
